@@ -1,0 +1,21 @@
+<h1>Add a New Restaurant</h1>
+
+<%= simple_form_for @restaurant do |f| %>
+  <div class="mb-3">
+    <%= f.input :name %>
+  </div>
+
+  <div class="mb-3">
+    <%= f.input :address %>
+  </div>
+
+  <div class="mb-3">
+    <%= f.input :phone_number %>
+  </div>
+
+  <div class="mb-3">
+    <%= f.input :category, collection: Restaurant::CATEGORIES, prompt: "Select a category" %>
+  </div>
+
+  <%= f.button :submit, "Create Restaurant", class: "btn btn-success" %>
+<% end %>
